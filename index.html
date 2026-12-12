@@ -1,0 +1,101 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Métabole • Atlas humain</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183636;font:14px Arial,sans-serif;background:#fafbf7}header,nav,footer,.row{display:flex;align-items:center;gap:12px}header{height:74px;padding:0 24px;background:white;border-bottom:1px solid #dee5df;position:relative;z-index:4}b.brand{font: bold 28px Georgia;letter-spacing:-1px;margin-right:5vw}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;background:white;border:0;border-radius:8px;padding:10px;text-decoration:none}button:hover,a:hover,.on{background:#e8f4ef}input{width:100%;background:#f4f6f4;border:1px solid #dde4de;border-radius:10px;padding:13px 15px 13px 40px}header div{position:relative;flex:1;max-width:535px}header div svg{position:absolute;top:12px;left:13px}#results{position:absolute;background:white;width:100%;box-shadow:0 8px 25px #1232;max-height:55vh;overflow:auto}#results button,aside button{display:block;width:100%;text-align:left}header a{margin-left:auto;background:#173f39;color:white;padding:13px 17px}header a:hover{background:#276259}main{display:flex;height:calc(100dvh - 74px)}aside{width:265px;overflow:auto;background:white;border-right:1px solid #dee5df;padding:20px 14px;z-index:2}h1{font: bold 23px Georgia;margin:5px 9px 18px}small,h4{font:bold 11px Arial;letter-spacing:1.3px;text-transform:uppercase;color:#67807a}h4{margin:23px 10px 7px}aside button{padding:9px 11px;font-size:13px}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px}section{flex:1;position:relative;overflow:hidden;background:radial-gradient(#dbe2da .85px,transparent 1px) 0 0/19px 19px}#map{width:100%;height:100%;touch-action:none;cursor:grab}g[data]{cursor:pointer}g[data]:hover circle{fill:#fff0af;stroke-width:5}text{fill:#203637;paint-order:stroke;stroke:#fafbf7;stroke-width:5;stroke-linejoin:round;font:500 14px Arial}nav,footer,article,#menu{position:absolute;background:white;border:1px solid #dde4df;border-radius:12px;box-shadow:0 3px 14px #1433240c}nav{bottom:20px;right:20px;gap:0;padding:4px}nav button{font-size:20px;width:40px}footer{left:20px;bottom:20px;padding:13px;color:#506960;font-size:12px}article{right:18px;top:18px;width:min(330px,90%);padding:20px;max-height:75%;overflow:auto;line-height:1.55}h2{font: bold 26px Georgia;margin:12px 0}article button{background:#eff5f1;margin:3px}article a,aside a{display:block;color:#12695c}#menu{display:none} @media(max-width:850px){aside{display:none;position:absolute;top:74px;bottom:0}aside.show{display:block}#menu{display:block;top:10px;left:10px}footer,header a,b.brand{display:none}header{padding:0 12px}article{top:auto;bottom:80px;max-height:45%}}
+</style>
+<header><svg width="37" height="42" viewBox="0 0 40 44"><path d="M20 5L35 14V31L20 39L5 31V14Z M5 31L20 22L35 31M20 22V5" stroke="#148672" stroke-width="3" fill="none"/><circle cx="20" cy="6" r="5" fill="#148672"/><circle cx="20" cy="22" r="5" fill="#148672"/><circle cx="34" cy="31" r="5" fill="#ec8844"/></svg><b class=brand>Métabole</b><div><svg width="20" height="20" fill="none" stroke="#58706c" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13L18 18"/></svg><input id=q placeholder="Rechercher une molécule, une voie…" autocomplete=off><div id=results></div></div><a href="https://www.kegg.jp/pathway/hsa01100" target=_blank>Carte KEGG ↗</a><button onclick="info()">ⓘ Aide</button></header>
+<main><aside id=side><h1>Voies métaboliques</h1><button id=all onclick="reset()">◉　 Vue d’ensemble</button><div id=list></div><a href="https://reactome.org/content/detail/R-HSA-1430728" target=_blank>Catalogue Reactome ↗</a><a href="https://www.kegg.jp/pathway/hsa01100" target=_blank>Carte KEGG ↗</a></aside><section><svg id=map></svg><button id=menu onclick="side.classList.toggle('show')">☰ Voies</button><article hidden id=card></article><footer>↔　Glisser pour déplacer　 ·　 Cliquer pour explorer</footer><nav><button onclick="zoom(.8)">−</button><span id=pct></span><button onclick="zoom(1.25)">+</button><button title="Recentrer" onclick="reset()">⛶</button></nav></section></main>
+<script>
+const groups=['Glucides','Énergie','Lipides','Acides aminés','Nucléotides'], colors=['#128b79','#3974ce','#d77829','#9261be','#ce507a']
+const nodes={}
+function col(x,y,dy,s){s.split('|').forEach((n,j)=>nodes[n]=[x,y+j*dy])}
+col(495,68,64,'Glucose|Glucose-6-P|Fructose-6-P|Fructose-1,6-BP|GAP|1,3-BPG|3-PG|2-PG|PEP|Pyruvate|Acétyl-CoA')
+col(215,68,64,'Glycogène|Glucose-1-P')
+col(785,132,64,'6-Phosphogluconate|Ribulose-5-P|Ribose-5-P|PRPP')
+col(1000,324,70,'IMP|AMP');col(785,394,1,'GMP')
+col(285,324,80,'DHAP|Glycérol-3-P|Triglycérides|Acides gras|Acyl-CoA')
+col(85,564,80,'Malonyl-CoA|Acétoacétyl-CoA|HMG-CoA|Acétoacétate|β-Hydroxybutyrate')
+col(285,724,100,'Mévalonate|Cholestérol|Acides biliaires')
+col(740,452,80,'Sérine|Alanine|Lactate');col(960,452,1,'Glycine')
+;['Citrate','Isocitrate','α-Cétoglutarate','Succinyl-CoA','Succinate','Fumarate','Malate','Oxaloacétate'].forEach((n,j)=>nodes[n]=[535+145*Math.sin(j*Math.PI/4+.38),825-119*Math.cos(j*Math.PI/4+.38)])
+col(880,802,82,'Glutamate|Glutamine');col(875,570,1,'Ornithine');col(990,628,1,'Citrulline');col(962,710,1,'Argininosuccinate');col(820,710,1,'Arginine');col(800,638,1,'Urée')
+col(480,1015,1,'NADH');col(680,1015,1,'Chaîne respiratoire');col(950,1015,1,'ATP')
+let paths=[]
+function add(g,n,id,s,d){paths.push({g,n,id,a:s.split('|'),d,c:colors[g]})}
+let gly=Object.keys(nodes).slice(0,10)
+add(0,'Glycolyse','00010',gly.join('|'),'Dans le cytosol, un glucose donne deux pyruvates, deux ATP nets et deux NADH. Après le clivage, le DHAP rejoint le GAP.')
+add(0,'Néoglucogenèse','00010','Pyruvate|Oxaloacétate|'+gly.slice(0,9).reverse().join('|'),'Le foie et le rein peuvent reformer du glucose. Le détour par l’oxaloacétate contourne la pyruvate kinase.')
+add(0,'Glycogénogenèse','00500','Glucose-6-P|Glucose-1-P|Glycogène','Le glucose est stocké via l’UDP-glucose, notamment dans le foie et le muscle.')
+add(0,'Glycogénolyse','00500','Glycogène|Glucose-1-P|Glucose-6-P','La phosphorylase libère principalement du glucose-1-phosphate.')
+add(0,'Pentoses phosphates','00030','Glucose-6-P|6-Phosphogluconate|Ribulose-5-P|Ribose-5-P','La phase oxydative produit du NADPH. Le ribose-5-phosphate sert à fabriquer les nucléotides.')
+add(0,'Fermentation lactique','00620','Pyruvate|Lactate','La lactate déshydrogénase régénère le NAD⁺ nécessaire à la glycolyse. Réaction réversible.')
+add(1,'Oxydation du pyruvate','00620','Pyruvate|Acétyl-CoA','La pyruvate déshydrogénase mitochondriale libère du CO₂ et produit du NADH.')
+add(1,'Cycle de Krebs','00020','Oxaloacétate|Citrate|Isocitrate|α-Cétoglutarate|Succinyl-CoA|Succinate|Fumarate|Malate|Oxaloacétate','L’acétyl-CoA se condense avec l’oxaloacétate. Chaque tour produit 3 NADH, 1 FADH₂, 1 GTP ou ATP et 2 CO₂.')
+add(1,'Phosphorylation oxydative','00190','NADH|Chaîne respiratoire|ATP','Les électrons du NADH rejoignent l’oxygène. Le gradient de protons alimente l’ATP synthase.')
+add(2,'Synthèse des acides gras','00061','Acétyl-CoA|Malonyl-CoA|Acides gras','Le malonyl-CoA fournit les unités d’élongation. La synthèse consomme du NADPH.')
+add(2,'β-oxydation','00071','Acides gras|Acyl-CoA|Acétyl-CoA','Après activation, la dégradation des chaînes paires fournit de l’acétyl-CoA, du NADH et du FADH₂.')
+add(2,'Synthèse des triglycérides','00561','DHAP|Glycérol-3-P|Triglycérides','Le glycérol-3-phosphate reçoit des chaînes acyles issues des acyl-CoA.')
+add(2,'Lipolyse','04923','Triglycérides|Acides gras','Les lipases libèrent des acides gras et du glycérol.')
+add(2,'Cétogenèse','00072','Acétyl-CoA|Acétoacétyl-CoA|HMG-CoA|Acétoacétate|β-Hydroxybutyrate','Dans les mitochondries hépatiques, le HMG-CoA est clivé en acétoacétate et acétyl-CoA.')
+add(2,'Synthèse du cholestérol','00100','Acétyl-CoA|Acétoacétyl-CoA|HMG-CoA|Mévalonate|Cholestérol','La HMG-CoA réductase produit le mévalonate dans la voie cytosolique associée au réticulum endoplasmique.')
+add(2,'Acides biliaires','00120','Cholestérol|Acides biliaires','Le foie transforme le cholestérol en acides biliaires primaires.')
+add(3,'Cycle de l’urée','00220','Ornithine|Citrulline|Argininosuccinate|Arginine|Ornithine','Le foie élimine l’azote. L’arginase libère l’urée et régénère l’ornithine.')
+add(3,'Transamination de l’alanine','00250','Alanine|Pyruvate','L’ALAT transfère le groupe aminé à l’α-cétoglutarate pour former du glutamate. Réaction réversible.')
+add(3,'Sérine et glycine','00260','3-PG|Sérine|Glycine','La sérine dérive du 3-phosphoglycérate et peut fournir une unité monocarbonée au tétrahydrofolate.')
+add(3,'Synthèse de glutamine','00250','α-Cétoglutarate|Glutamate|Glutamine','La glutamine synthétase incorpore de l’ammonium au glutamate en consommant un ATP.')
+add(4,'Synthèse des purines','00230','Ribose-5-P|PRPP|IMP|AMP','L’IMP constitue le précurseur commun des branches AMP et GMP.')
+</script>
+<script>
+const extra={0:[['Fructose-1,6-BP','DHAP'],['DHAP','GAP']],7:[['Acétyl-CoA','Citrate']],16:[['Arginine','Urée']],20:[['IMP','GMP']]}
+for(let [n,v] of Object.entries(nodes))v[0]*=1.36
+let X,Y,z,base,sel=-1,focusNode='',drag
+const related=n=>paths.map((p,j)=>p.a.includes(n)||extra[j]?.flat().includes(n)?j:-1).filter(j=>j>=0)
+const btn=j=>'<button onclick="pick('+j+')"><i style="background:'+paths[j].c+'"></i>'+paths[j].n+'</button>'
+list.innerHTML=groups.map((g,k)=>'<h4>'+g+'</h4>'+paths.map((p,j)=>p.g===k?btn(j):'').join('')).join('')
+function draw(){
+let lines='',dots='',used=new Set()
+paths.forEach((p,j)=>{
+if(sel>=0&&sel!==j)return
+let a=p.a
+for(let [u,v] of [...a.slice(1).map((v,i)=>[a[i],v]),...extra[j]||[]]){
+let key=[u,v].sort().join()
+if(used.has(key))continue
+used.add(key)
+let [x,y]=nodes[u],[b,d]=nodes[v],m=(x+b)/2,h=(d+y)/2
+let route='L'+b+' '+d
+if(u==='Acétyl-CoA'&&v==='Malonyl-CoA')route='L'+(x-60)+' '+(y+34)+' H45 V564 H'+b
+if(v==='Acétoacétyl-CoA')route='L'+(x-45)+' '+(y+25)+' H'+b+' V'+d
+if(u==='Oxaloacétate'&&v==='PEP')route='H'+(b-52)+' V'+d+' H'+b
+let arrow=route.includes('H')?'':'<path d="M-5 -5L2 0L-5 5" transform="translate('+m+' '+h+') rotate('+Math.atan2(d-y,b-x)*180/Math.PI+')" fill="none" stroke="'+p.c+'" stroke-width="2.8"/>'
+lines+='<path d="M'+x+' '+y+route+'" stroke="'+p.c+'" stroke-width="3.5" fill="none" stroke-linejoin="round"/>'+arrow
+}})
+for(let [n,[x,y]] of Object.entries(nodes)){
+let ids=related(n),c=paths[ids.includes(sel)?sel:ids[0]].c
+let left=['DHAP','Glycérol-3-P','Triglycérides','Acides gras','Acyl-CoA','Malate','Fumarate','Oxaloacétate','Arginine','Ornithine','GMP'].includes(n)
+let above=['Glucose','Glycogène','Glucose-1-P','NADH','ATP','Chaîne respiratoire','Succinate','Acétyl-CoA','Mévalonate','Acétoacétyl-CoA','GAP','3-PG','Pyruvate','Glucose-6-P','Sérine','IMP','HMG-CoA'].includes(n)
+let dx=above?0:left?-15:15,dy=above?-17:5
+if(['GAP','3-PG','Pyruvate','Glucose-6-P','Acétyl-CoA'].includes(n)){dx=14;dy=-13}
+dots+='<g data="'+n+'" opacity="'+(sel<0||ids.includes(sel)?1:.12)+'" transform="translate('+x+' '+y+')">'+(n===focusNode?'<circle r="19" fill="#ffd974"/>':'')+'<circle r="'+(ids.length>1?9:6)+'" fill="white" stroke="'+c+'" stroke-width="3.5"/><text x="'+dx+'" y="'+dy+'" text-anchor="'+(dx<0?'end':dx?'start':'middle')+'" style="'+(ids.length>1?'font-weight:bold;font-size:17px':'')+'">'+n+'</text></g>'
+}
+let labels=[[0,752,243,'GLYCOLYSE'],[4,1068,68,'PENTOSES PHOSPHATES'],[7,731,832,'CYCLE DE KREBS'],[16,1231,647,'CYCLE DE L’URÉE'],[20,1300,270,'PURINES'],[10,376,610,'β-OXYDATION'],[13,225,968,'CÉTOGENÈSE'],[8,910,966,'PHOSPHORYLATION OXYDATIVE'],[2,455,36,'GLYCOGÈNE']]
+map.innerHTML=lines+labels.map(([j,x,y,t])=>sel<0||sel===j?'<text onclick="pick('+j+')" text-anchor="middle" x="'+x+'" y="'+y+'" style="cursor:pointer;font:bold 15px Arial;letter-spacing:1.4px;fill:'+paths[j].c+'">'+t+'</text>':'').join('')+dots
+all.classList.toggle('on',sel<0)
+Array.from(list.querySelectorAll('button')).forEach((b,j)=>b.classList.toggle('on',sel===j))
+}
+function view(){let w=map.clientWidth/z,h=map.clientHeight/z;map.setAttribute('viewBox',[X-w/2,Y-h/2,w,h].join(' '));pct.textContent=Math.round(z/base*100)+'%'}
+function reset(){X=770;Y=555;z=base=Math.min(map.clientWidth/1570,map.clientHeight/1150);sel=-1;focusNode='';card.hidden=true;side.classList.remove('show');draw();view()}
+function zoom(f){z=Math.max(base*.55,Math.min(base*10,z*f));view()}
+function show(t){side.classList.remove('show');results.innerHTML=q.value='';card.hidden=false;card.innerHTML='<button style="float:right" onclick="card.hidden=true">✕</button>'+t}
+function center(a){let xs=a.map(n=>nodes[n][0]),ys=a.map(n=>nodes[n][1]),w=map.clientWidth,h=map.clientHeight,s=innerWidth>850?355:0
+z=Math.min(1.65,(w-s)/(Math.max(...xs)-Math.min(...xs)+290),h*(s?.86:.46)/(Math.max(...ys)-Math.min(...ys)+140));X=(Math.max(...xs)+Math.min(...xs)+s/z)/2;Y=(Math.max(...ys)+Math.min(...ys))/2+(s?0:h*.2/z);draw();view()}
+function pick(j){sel=j;focusNode='';let p=paths[j];show('<small>'+groups[p.g]+'</small><h2>'+p.n+'</h2>'+p.d+'<h4>Parcours simplifié</h4>'+p.a.map(n=>'<button onclick="mol(this.textContent)">'+n+'</button>').join(' → ')+'<a target=_blank href="https://www.kegg.jp/pathway/hsa'+p.id+'">Voir le détail sur KEGG ↗</a><button onclick="reset()">Retour à la carte</button>');center([...p.a,...extra[j]?.flat()||[]])}
+function mol(n){sel=-1;focusNode=n;show('<small>Métabolite ou complexe</small><h2>'+n+'</h2>Voies associées sur cette carte<p>'+related(n).map(btn).join('')+'</p><button onclick="reset()">Vue d’ensemble</button>');center([n])}
+function info(){show('<h2>Explorer Métabole</h2>Atlas humain simplifié de '+paths.length+' voies. Sélectionne une voie pour suivre son trajet ou une molécule pour découvrir ses connexions. Utilise la molette ou les boutons de zoom.<p>Les flèches indiquent un sens de lecture. Les réactions réversibles, compartiments, cofacteurs et intermédiaires ne sont pas tous représentés. Sélectionne la voie inverse pour voir son sens propre.</p><a target=_blank href="https://www.kegg.jp/pathway/hsa01100">Carte humaine KEGG ↗</a><a target=_blank href="https://reactome.org/content/detail/R-HSA-1430728">Métabolisme humain sur Reactome ↗</a>')}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/β/g,'beta').replace(/α/g,'alpha').replace(/phosphate/g,'p').replace(/[^a-z0-9]/g,'')
+q.oninput=()=>{let t=norm(q.value);results.innerHTML=t?(paths.map((p,j)=>norm(p.n).includes(t)?btn(j):'').join('')+Object.keys(nodes).filter(n=>norm(n).includes(t)).map(n=>'<button onclick="mol(this.textContent)">'+n+'</button>').join('')||'<p>　Aucun résultat dans cet atlas</p>'):''}
+q.onkeydown=e=>{if(e.key==='Enter')results.querySelector('button')?.click();if(e.key==='Escape')results.innerHTML=q.value=''}
+map.onwheel=e=>{e.preventDefault();let r=map.getBoundingClientRect(),a=1/z;zoom(e.deltaY>0?.88:1.14);X+=(e.clientX-r.left-r.width/2)*(a-1/z);Y+=(e.clientY-r.top-r.height/2)*(a-1/z);view()}
+map.onpointerdown=e=>{drag=[e.clientX,e.clientY,X,Y,e.target.closest('[data]')?.getAttribute('data')];if(!e.target.hasAttribute('onclick'))map.setPointerCapture(e.pointerId)}
+map.onpointermove=e=>{if(drag){X=drag[2]+(drag[0]-e.clientX)/z;Y=drag[3]+(drag[1]-e.clientY)/z;view()}}
+map.onpointerup=e=>{if(drag&&drag[4]&&Math.hypot(drag[0]-e.clientX,drag[1]-e.clientY)<6)mol(drag[4]);drag=null}
+map.onpointercancel=()=>drag=null;window.onresize=reset;reset()
+</script></html>
