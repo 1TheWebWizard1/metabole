@@ -1,9 +1,65 @@
 <!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Métabole • Atlas humain</title>
+<link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#183636;font:14px Arial,sans-serif;background:#fafbf7}header,nav,footer,.row{display:flex;align-items:center;gap:12px}header{height:74px;padding:0 24px;background:white;border-bottom:1px solid #dee5df;position:relative;z-index:4}b.brand{font: bold 28px Georgia;letter-spacing:-1px;margin-right:5vw}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;background:white;border:0;border-radius:8px;padding:10px;text-decoration:none}button:hover,a:hover,.on{background:#e8f4ef}input{width:100%;background:#f4f6f4;border:1px solid #dde4de;border-radius:10px;padding:13px 15px 13px 40px}header div{position:relative;flex:1;max-width:535px}header div svg{position:absolute;top:12px;left:13px}#results{position:absolute;background:white;width:100%;box-shadow:0 8px 25px #1232;max-height:55vh;overflow:auto}#results button,aside button{display:block;width:100%;text-align:left}header a{margin-left:auto;background:#173f39;color:white;padding:13px 17px}header a:hover{background:#276259}main{display:flex;height:calc(100dvh - 74px)}aside{width:265px;overflow:auto;background:white;border-right:1px solid #dee5df;padding:20px 14px;z-index:2}h1{font: bold 23px Georgia;margin:5px 9px 18px}small,h4{font:bold 11px Arial;letter-spacing:1.3px;text-transform:uppercase;color:#67807a}h4{margin:23px 10px 7px}aside button{padding:9px 11px;font-size:13px}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px}section{flex:1;position:relative;overflow:hidden;background:radial-gradient(#dbe2da .85px,transparent 1px) 0 0/19px 19px}#map{width:100%;height:100%;touch-action:none;cursor:grab}g[data]{cursor:pointer}g[data]:hover circle{fill:#fff0af;stroke-width:5}text{fill:#203637;paint-order:stroke;stroke:#fafbf7;stroke-width:5;stroke-linejoin:round;font:500 14px Arial}nav,footer,article,#menu{position:absolute;background:white;border:1px solid #dde4df;border-radius:12px;box-shadow:0 3px 14px #1433240c}nav{bottom:20px;right:20px;gap:0;padding:4px}nav button{font-size:20px;width:40px}footer{left:20px;bottom:20px;padding:13px;color:#506960;font-size:12px}article{right:18px;top:18px;width:min(330px,90%);padding:20px;max-height:75%;overflow:auto;line-height:1.55}h2{font: bold 26px Georgia;margin:12px 0}article button{background:#eff5f1;margin:3px}article a,aside a{display:block;color:#12695c}#menu{display:none} @media(max-width:850px){aside{display:none;position:absolute;top:74px;bottom:0}aside.show{display:block}#menu{display:block;top:10px;left:10px}footer,header a,b.brand{display:none}header{padding:0 12px}article{top:auto;bottom:80px;max-height:45%}}
+:root{color-scheme:light;--bg:#f3f5f8;--panel:rgba(255,255,255,.8);--solid:#fff;--line:rgba(15,23,42,.09);--ink:#0f1729;--mute:#5b6678;--grid:#d3d9e2;--glow:rgba(15,157,132,.07);--sh:0 12px 40px rgba(15,23,42,.12);--g0:#0f9d84;--g1:#2f6fe4;--g2:#dd7418;--g3:#8a4fd8;--g4:#d6406f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0f17;--panel:rgba(17,23,35,.78);--solid:#131a27;--line:rgba(255,255,255,.08);--ink:#e8edf5;--mute:#8d99ad;--grid:#1b2331;--glow:rgba(47,211,176,.06);--sh:0 14px 44px rgba(0,0,0,.5);--g0:#2fd3b0;--g1:#6ea4ff;--g2:#ffa24a;--g3:#b892ff;--g4:#ff7aa2}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0f17;--panel:rgba(17,23,35,.78);--solid:#131a27;--line:rgba(255,255,255,.08);--ink:#e8edf5;--mute:#8d99ad;--grid:#1b2331;--glow:rgba(47,211,176,.06);--sh:0 14px 44px rgba(0,0,0,.5);--g0:#2fd3b0;--g1:#6ea4ff;--g2:#ffa24a;--g3:#b892ff;--g4:#ff7aa2}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}a{text-decoration:none}:focus-visible{outline:2px solid var(--g0);outline-offset:2px}
+.glass{background:var(--panel);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<header><svg width="37" height="42" viewBox="0 0 40 44"><path d="M20 5L35 14V31L20 39L5 31V14Z M5 31L20 22L35 31M20 22V5" stroke="#148672" stroke-width="3" fill="none"/><circle cx="20" cy="6" r="5" fill="#148672"/><circle cx="20" cy="22" r="5" fill="#148672"/><circle cx="34" cy="31" r="5" fill="#ec8844"/></svg><b class=brand>Métabole</b><div><svg width="20" height="20" fill="none" stroke="#58706c" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13L18 18"/></svg><input id=q placeholder="Rechercher une molécule, une voie…" autocomplete=off><div id=results></div></div><a href="https://www.kegg.jp/pathway/hsa01100" target=_blank>Carte KEGG ↗</a><button onclick="info()">ⓘ Aide</button></header>
-<main><aside id=side><h1>Voies métaboliques</h1><button id=all onclick="reset()">◉　 Vue d’ensemble</button><div id=list></div><a href="https://reactome.org/content/detail/R-HSA-1430728" target=_blank>Catalogue Reactome ↗</a><a href="https://www.kegg.jp/pathway/hsa01100" target=_blank>Carte KEGG ↗</a></aside><section><svg id=map></svg><button id=menu onclick="side.classList.toggle('show')">☰ Voies</button><article hidden id=card></article><footer>↔　Glisser pour déplacer　 ·　 Cliquer pour explorer</footer><nav><button onclick="zoom(.8)">−</button><span id=pct></span><button onclick="zoom(1.25)">+</button><button title="Recentrer" onclick="reset()">⛶</button></nav></section></main>
+<style>
+header{height:68px;display:flex;align-items:center;gap:18px;padding:0 20px;position:relative;z-index:6}header.glass{border-width:0 0 1px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}.brand b{display:block;font:700 21px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em}.brand small{font-size:12px;color:var(--mute)}
+.search{position:relative;flex:1;max-width:560px}.search>svg{position:absolute;left:16px;top:13px}
+#q{width:100%;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--solid);padding:0 46px;font-size:16px;outline:0;transition:border-color .2s,box-shadow .2s}#q::placeholder{color:var(--mute)}
+#q:focus{border-color:var(--g0);box-shadow:0 0 0 4px color-mix(in srgb,var(--g0) 18%,transparent)}
+kbd{position:absolute;right:14px;top:11px;font:500 12px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+#results{position:absolute;top:52px;left:0;right:0;background:var(--solid);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);max-height:55vh;overflow:auto;padding:6px}#results:empty{display:none}#results p{margin:10px 12px;color:var(--mute)}
+.mr{display:flex;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font-size:14px}.mr::before{content:'';width:7px;height:7px;border-radius:50%;border:2px solid var(--mute);margin-right:11px}.mr:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.top{margin-left:auto;display:flex;gap:8px}.top a,.top button{display:inline-flex;align-items:center;justify-content:center;height:40px;min-width:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--solid);font-size:14px;font-weight:500;transition:background .15s}.top button{padding:0;font-weight:600}.top a:hover,.top button:hover{background:color-mix(in srgb,var(--ink) 6%,var(--solid))}
+</style>
+<header class=glass><div class=brand><svg width="34" height="38" viewBox="0 0 40 44" aria-hidden=true><path d="M20 5L35 14V31L20 39L5 31V14Z M5 31L20 22L35 31M20 22V5" stroke="var(--g0)" stroke-width="3" fill="none"/><circle cx="20" cy="6" r="5" fill="var(--g0)"/><circle cx="20" cy="22" r="5" fill="var(--g0)"/><circle cx="34" cy="31" r="5" fill="var(--g2)"/></svg><div><b>Métabole</b><small>Atlas humain simplifié</small></div></div><div class=search><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--mute)" aria-hidden=true><circle cx="8" cy="8" r="6"/><path d="M13 13L17 17"/></svg><input id=q placeholder="Rechercher une molécule, une voie…" autocomplete=off aria-label="Rechercher"><kbd>/</kbd><div id=results></div></div><nav class=top><a href="https://www.kegg.jp/pathway/hsa01100" target=_blank>Carte KEGG ↗</a><button onclick="info()" title="Aide" aria-label="Aide">?</button></nav></header>
+<style>
+main{display:flex;height:calc(100dvh - 68px)}
+aside{width:284px;flex:none;overflow:auto;padding:18px 12px 24px;z-index:4}aside.glass{border-width:0 1px 0 0}
+aside h1{font:600 12.5px Inter,sans-serif;color:var(--mute);margin:2px 12px 10px}
+#all{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;font-weight:600;font-size:14px}#all:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}#all.on{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+aside h4{display:flex;align-items:center;gap:8px;margin:18px 12px 6px;font:600 12.5px Inter,sans-serif;color:var(--mute)}aside h4 i{width:8px;height:8px;border-radius:50%;background:var(--c)}aside h4 span{margin-left:auto;font-weight:500}
+.pw{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font-size:14px;transition:background .15s,color .15s}.pw i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.pw:hover{background:color-mix(in srgb,var(--c) 11%,transparent)}.pw.on{background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--c);font-weight:600}
+.src{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line)}.src a{display:block;padding:7px 12px;font-size:13px;color:var(--mute)}.src a:hover{color:var(--ink)}
+</style>
+<main><aside id=side class=glass><h1>Voies métaboliques</h1><button id=all onclick="reset()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden=true><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg>Vue d’ensemble</button><div id=list></div><div class=src><a href="https://reactome.org/content/detail/R-HSA-1430728" target=_blank>Catalogue Reactome ↗</a><a href="https://www.kegg.jp/pathway/hsa01100" target=_blank>Carte KEGG ↗</a></div></aside>
+<style>
+section{flex:1;position:relative;overflow:hidden;background:radial-gradient(ellipse at 55% 40%,var(--glow),transparent 65%),radial-gradient(circle,var(--grid) 1px,transparent 1.3px) 0 0/22px 22px,var(--bg)}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#map:active{cursor:grabbing}
+.ln{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.85;transition:opacity .25s}.ln.on{stroke-width:6;opacity:1;filter:url(#glow)}.ln.hi{stroke-width:5;opacity:1}.ln.off,.ar.off{opacity:.1}
+.flow{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 16;animation:flow .9s linear infinite;pointer-events:none}@keyframes flow{to{stroke-dashoffset:-16.1}}
+.region{font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;cursor:pointer;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.nd{cursor:pointer;transition:opacity .25s}.nd .dot{fill:var(--bg);stroke:var(--c);stroke-width:3;transition:fill .15s}.nd:hover .dot{fill:var(--c)}.nd .ring{fill:none;stroke:var(--c);stroke-width:1.5;opacity:.45}
+.nd text{fill:var(--ink);font:500 13px Inter,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}.hub text{font-weight:600;font-size:14.5px}.nd.off{opacity:.15}
+.halo{fill:var(--c);transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}@keyframes pulse{from{transform:scale(.45);opacity:.55}to{transform:scale(1.35);opacity:0}}
+#card,footer,.zoom,#menu{position:absolute;box-shadow:var(--sh)}
+.zoom{right:18px;bottom:18px;display:flex;align-items:center;border-radius:999px;padding:4px}.zoom button{width:40px;height:40px;border-radius:999px;font-size:18px}.zoom button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}#pct{min-width:54px;text-align:center;font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{left:18px;bottom:18px;border-radius:999px;padding:10px 16px;font-size:12.5px;color:var(--mute)}#menu{display:none}
+#card{right:16px;top:16px;width:min(372px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border-radius:24px;padding:20px 22px 20px;background-image:linear-gradient(color-mix(in srgb,var(--c) 15%,transparent),transparent 150px);animation:rise .28s ease-out}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.x{float:right;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);font-size:14px}.x:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);font-size:12.5px;font-weight:600}.chip i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+#card h2{font:700 28px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:14px 0 10px}.desc{margin:0;font-size:15px;line-height:1.6;color:color-mix(in srgb,var(--ink) 86%,transparent)}#card .desc+.desc{margin-top:10px}
+#card h4{margin:22px 0 8px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0}.steps li{position:relative;padding-left:24px}.steps li::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--c) 35%,transparent)}.steps li:first-child::before{top:50%}.steps li:last-child::before{bottom:50%}
+.steps li::after{content:'';position:absolute;left:0;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--solid);border:2.5px solid var(--c);box-sizing:border-box}
+.steps button{padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;text-align:left}.steps button:hover{background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
+.pws{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.links a,.links button{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:600}.links a{background:var(--c);color:var(--solid)}.links a:hover{filter:brightness(1.08)}.links button{border:1px solid var(--line);background:var(--solid)}.links button:hover{background:color-mix(in srgb,var(--ink) 6%,var(--solid))}
+@media(max-width:850px){header{height:60px;gap:10px;padding:0 12px}.brand div,.top a,kbd,footer{display:none}main{height:calc(100dvh - 60px)}
+aside{position:absolute;top:60px;bottom:0;left:0;width:min(300px,86vw);transform:translateX(-105%);transition:transform .25s ease;box-shadow:var(--sh)}aside.show{transform:none}
+#menu{display:flex;align-items:center;gap:8px;left:12px;top:12px;height:42px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px}
+#card{top:auto;bottom:12px;left:12px;right:12px;width:auto;max-height:50%;border-radius:22px}.zoom{bottom:auto;top:12px;right:12px}}
+</style>
+<section><svg id=map aria-label="Carte des voies métaboliques"></svg><button id=menu class=glass onclick="side.classList.toggle('show')">☰ Voies</button><article hidden id=card class=glass></article><footer class=glass>Glisser pour déplacer · Cliquer pour explorer</footer><div class="zoom glass"><button onclick="zoom(.8)" aria-label="Dézoomer">−</button><span id=pct></span><button onclick="zoom(1.25)" aria-label="Zoomer">+</button><button title="Recentrer" aria-label="Recentrer" onclick="reset()">⛶</button></div></section></main>
 <script>
 const groups=['Glucides','Énergie','Lipides','Acides aminés','Nucléotides'], colors=['#128b79','#3974ce','#d77829','#9261be','#ce507a']
 const nodes={}
@@ -48,14 +104,17 @@ add(4,'Synthèse des purines','00230','Ribose-5-P|PRPP|IMP|AMP','L’IMP constit
 const extra={0:[['Fructose-1,6-BP','DHAP'],['DHAP','GAP']],7:[['Acétyl-CoA','Citrate']],16:[['Arginine','Urée'],['Carbamoyl-P','Citrulline'],['Aspartate','Argininosuccinate']],20:[['IMP','GMP']]}
 for(let [n,v] of Object.entries(nodes))v[0]*=1.36
 let X,Y,z,base,sel=-1,focusNode='',drag
+const C=g=>'var(--g'+g+')'
 const related=n=>paths.map((p,j)=>p.a.includes(n)||extra[j]?.flat().includes(n)?j:-1).filter(j=>j>=0)
-const btn=j=>'<button onclick="pick('+j+')"><i style="background:'+paths[j].c+'"></i>'+paths[j].n+'</button>'
-list.innerHTML=groups.map((g,k)=>'<h4>'+g+'</h4>'+paths.map((p,j)=>p.g===k?btn(j):'').join('')).join('')
+const btn=j=>'<button class=pw style="--c:'+C(paths[j].g)+'" onclick="pick('+j+')"><i></i>'+paths[j].n+'</button>'
+list.innerHTML=groups.map((g,k)=>'<h4 style="--c:'+C(k)+'"><i></i>'+g+'<span>'+paths.filter(p=>p.g===k).length+'</span></h4>'+paths.map((p,j)=>p.g===k?btn(j):'').join('')).join('')
+const defs='<defs><filter id=glow filterUnits=userSpaceOnUse x=-500 y=-500 width=3500 height=2500><feGaussianBlur stdDeviation=4 result=b /><feMerge><feMergeNode in=b /><feMergeNode in=SourceGraphic /></feMerge></filter></defs>'
 function draw(){
-let lines='',dots='',used=new Set()
-paths.forEach((p,j)=>{
-if(sel>=0&&sel!==j)return
-let a=p.a
+let lines='',flows='',dots='',used=new Set()
+let act=sel>=0?[sel]:focusNode?related(focusNode):null
+let order=paths.map((p,j)=>j);if(act)order=[...act,...order.filter(j=>!act.includes(j))]
+for(let j of order){
+let p=paths[j],a=p.a,cls=!act?'':act.includes(j)?(sel>=0?' on':' hi'):' off'
 for(let [u,v] of [...a.slice(1).map((v,i)=>[a[i],v]),...extra[j]||[]]){
 let key=[u,v].sort().join()
 if(used.has(key))continue
@@ -65,36 +124,39 @@ let route='L'+b+' '+d
 if(u==='Acétyl-CoA'&&v==='Malonyl-CoA')route='L'+(x-60)+' '+(y+34)+' H45 V564 H'+b
 if(v==='Acétoacétyl-CoA')route='L'+(x-45)+' '+(y+25)+' H'+b+' V'+d
 if(u==='Oxaloacétate'&&v==='PEP')route='H'+(b-52)+' V'+d+' H'+b
-let arrow=route.includes('H')?'':'<path d="M-5 -5L2 0L-5 5" transform="translate('+m+' '+h+') rotate('+Math.atan2(d-y,b-x)*180/Math.PI+')" fill="none" stroke="'+p.c+'" stroke-width="2.8"/>'
-lines+='<path d="M'+x+' '+y+route+'" stroke="'+p.c+'" stroke-width="3.5" fill="none" stroke-linejoin="round"/>'+arrow
-}})
+let path='M'+x+' '+y+route
+lines+='<path class="ln'+cls+'" d="'+path+'" style="stroke:'+C(p.g)+'"/>'
+if(!route.includes('H'))lines+='<path class="ar'+(cls===' off'?' off':'')+'" d="M-5 -5L3 0L-5 5Z" transform="translate('+m+' '+h+') rotate('+Math.atan2(d-y,b-x)*180/Math.PI+')" style="fill:'+C(p.g)+'"/>'
+if(sel===j)flows+='<path class=flow d="'+path+'"/>'
+}}
 for(let [n,[x,y]] of Object.entries(nodes)){
-let ids=related(n),c=paths[ids.includes(sel)?sel:ids[0]].c
+let ids=related(n),g=paths[ids.includes(sel)?sel:ids[0]].g,hub=ids.length>1,off=act&&!ids.some(i=>act.includes(i))
 let left=['DHAP','Glycérol-3-P','Triglycérides','Acides gras','Acyl-CoA','Malate','Fumarate','Oxaloacétate','Arginine','Ornithine','GMP'].includes(n)
 let above=['Glucose','Glycogène','Glucose-1-P','NADH','ATP','Chaîne respiratoire','Succinate','Acétyl-CoA','Mévalonate','Acétoacétyl-CoA','GAP','3-PG','Pyruvate','Glucose-6-P','Sérine','IMP','HMG-CoA','Carbamoyl-P'].includes(n)
-let dx=above?0:left?-15:15,dy=above?-17:5
-if(['GAP','3-PG','Pyruvate','Glucose-6-P','Acétyl-CoA'].includes(n)){dx=14;dy=-13}
-dots+='<g data="'+n+'" opacity="'+(sel<0||ids.includes(sel)?1:.12)+'" transform="translate('+x+' '+y+')">'+(n===focusNode?'<circle r="19" fill="#ffd974"/>':'')+'<circle r="'+(ids.length>1?9:6)+'" fill="white" stroke="'+c+'" stroke-width="3.5"/><text x="'+dx+'" y="'+dy+'" text-anchor="'+(dx<0?'end':dx?'start':'middle')+'" style="'+(ids.length>1?'font-weight:bold;font-size:17px':'')+'">'+n+'</text></g>'
+let dx=above?0:left?-16:16,dy=above?-18:5
+if(['GAP','3-PG','Pyruvate','Glucose-6-P','Acétyl-CoA'].includes(n)){dx=15;dy=-14}
+dots+='<g data="'+n+'" class="nd'+(hub?' hub':'')+(off?' off':'')+'" style="--c:'+C(g)+'" transform="translate('+x+' '+y+')">'+(n===focusNode?'<circle class=halo r="24"/>':'')+(hub?'<circle class=ring r="13"/>':'')+'<circle class=dot r="'+(hub?8:6)+'"/><text x="'+dx+'" y="'+dy+'" text-anchor="'+(dx<0?'end':dx?'start':'middle')+'">'+n+'</text></g>'
 }
 let labels=[[0,752,243,'GLYCOLYSE'],[4,1068,68,'PENTOSES PHOSPHATES'],[7,731,832,'CYCLE DE KREBS'],[16,1231,647,'CYCLE DE L’URÉE'],[20,1300,270,'PURINES'],[10,376,610,'β-OXYDATION'],[13,225,968,'CÉTOGENÈSE'],[8,910,966,'PHOSPHORYLATION OXYDATIVE'],[2,455,36,'GLYCOGÈNE']]
-map.innerHTML=lines+labels.map(([j,x,y,t])=>sel<0||sel===j?'<text onclick="pick('+j+')" text-anchor="middle" x="'+x+'" y="'+y+'" style="cursor:pointer;font:bold 15px Arial;letter-spacing:1.4px;fill:'+paths[j].c+'">'+t+'</text>':'').join('')+dots
-all.classList.toggle('on',sel<0)
+map.innerHTML=defs+lines+flows+labels.map(([j,x,y,t])=>sel<0||sel===j?'<text class=region onclick="pick('+j+')" text-anchor="middle" x="'+x+'" y="'+y+'" style="fill:'+C(paths[j].g)+'">'+t+'</text>':'').join('')+dots
+all.classList.toggle('on',sel<0&&!focusNode)
 Array.from(list.querySelectorAll('button')).forEach((b,j)=>b.classList.toggle('on',sel===j))
 }
 function view(){let w=map.clientWidth/z,h=map.clientHeight/z;map.setAttribute('viewBox',[X-w/2,Y-h/2,w,h].join(' '));pct.textContent=Math.round(z/base*100)+'%'}
 function reset(){X=770;Y=555;z=base=Math.min(map.clientWidth/1570,map.clientHeight/1150);sel=-1;focusNode='';card.hidden=true;side.classList.remove('show');draw();view()}
 function zoom(f){z=Math.max(base*.55,Math.min(base*10,z*f));view()}
-function show(t){side.classList.remove('show');results.innerHTML=q.value='';card.hidden=false;card.innerHTML='<button style="float:right" onclick="card.hidden=true">✕</button>'+t}
-function center(a){let xs=a.map(n=>nodes[n][0]),ys=a.map(n=>nodes[n][1]),w=map.clientWidth,h=map.clientHeight,s=innerWidth>850?355:0
+function show(t,c){side.classList.remove('show');results.innerHTML=q.value='';card.hidden=false;card.style.setProperty('--c',c);card.innerHTML='<button class=x onclick="card.hidden=true" aria-label="Fermer">✕</button>'+t;card.scrollTop=0}
+function center(a){let xs=a.map(n=>nodes[n][0]),ys=a.map(n=>nodes[n][1]),w=map.clientWidth,h=map.clientHeight,s=innerWidth>850?390:0
 z=Math.min(1.65,(w-s)/(Math.max(...xs)-Math.min(...xs)+290),h*(s?.86:.46)/(Math.max(...ys)-Math.min(...ys)+140));X=(Math.max(...xs)+Math.min(...xs)+s/z)/2;Y=(Math.max(...ys)+Math.min(...ys))/2+(s?0:h*.2/z);draw();view()}
-function pick(j){sel=j;focusNode='';let p=paths[j];show('<small>'+groups[p.g]+'</small><h2>'+p.n+'</h2>'+p.d+'<h4>Parcours simplifié</h4>'+p.a.map(n=>'<button onclick="mol(this.textContent)">'+n+'</button>').join(' → ')+p.id.split('|').map(i=>'<a target=_blank href="https://www.kegg.jp/pathway/hsa'+i+'">Voir le détail sur KEGG'+(p.id.includes('|')?' ('+i+')':'')+' ↗</a>').join('')+'<button onclick="reset()">Retour à la carte</button>');center([...p.a,...extra[j]?.flat()||[]])}
-function mol(n){sel=-1;focusNode=n;show('<small>Métabolite ou complexe</small><h2>'+n+'</h2>Voies associées sur cette carte<p>'+related(n).map(btn).join('')+'</p><button onclick="reset()">Vue d’ensemble</button>');center([n])}
-function info(){show('<h2>Explorer Métabole</h2>Atlas humain simplifié de '+paths.length+' voies. Sélectionne une voie pour suivre son trajet ou une molécule pour découvrir ses connexions. Utilise la molette ou les boutons de zoom.<p>Les flèches indiquent un sens de lecture. Les réactions réversibles, compartiments, cofacteurs et intermédiaires ne sont pas tous représentés. Sélectionne la voie inverse pour voir son sens propre.</p><a target=_blank href="https://www.kegg.jp/pathway/hsa01100">Carte humaine KEGG ↗</a><a target=_blank href="https://reactome.org/content/detail/R-HSA-1430728">Métabolisme humain sur Reactome ↗</a>')}
+function pick(j){sel=j;focusNode='';let p=paths[j];show('<span class=chip><i></i>'+groups[p.g]+'</span><h2>'+p.n+'</h2><p class=desc>'+p.d+'</p><h4>Parcours simplifié</h4><ol class=steps>'+p.a.map(n=>'<li><button onclick="mol(this.textContent)">'+n+'</button></li>').join('')+'</ol><div class=links>'+p.id.split('|').map(i=>'<a target=_blank href="https://www.kegg.jp/pathway/hsa'+i+'">Voir le détail sur KEGG'+(p.id.includes('|')?' ('+i+')':'')+' ↗</a>').join('')+'<button onclick="reset()">Retour à la carte</button></div>',C(p.g));center([...p.a,...extra[j]?.flat()||[]])}
+function mol(n){sel=-1;focusNode=n;let r=related(n);show('<span class=chip><i></i>Métabolite ou complexe</span><h2>'+n+'</h2><p class=desc>Voies associées sur cette carte</p><div class=pws>'+r.map(btn).join('')+'</div><div class=links><button onclick="reset()">Vue d’ensemble</button></div>',C(paths[r[0]].g));center([n])}
+function info(){show('<span class=chip><i></i>Aide</span><h2>Explorer Métabole</h2><p class=desc>Atlas humain simplifié de '+paths.length+' voies. Sélectionne une voie pour suivre son trajet ou une molécule pour découvrir ses connexions. Utilise la molette ou les boutons de zoom.</p><p class=desc>Les flèches indiquent un sens de lecture. Les réactions réversibles, compartiments, cofacteurs et intermédiaires ne sont pas tous représentés. Sélectionne la voie inverse pour voir son sens propre.</p><div class=links><a target=_blank href="https://www.kegg.jp/pathway/hsa01100">Carte humaine KEGG ↗</a><a target=_blank href="https://reactome.org/content/detail/R-HSA-1430728">Métabolisme humain sur Reactome ↗</a></div>','var(--g0)')}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/β/g,'beta').replace(/α/g,'alpha').replace(/phosphate/g,'p').replace(/[^a-z0-9]/g,'')
-q.oninput=()=>{let t=norm(q.value);results.innerHTML=t?(paths.map((p,j)=>norm(p.n).includes(t)?btn(j):'').join('')+Object.keys(nodes).filter(n=>norm(n).includes(t)).map(n=>'<button onclick="mol(this.textContent)">'+n+'</button>').join('')||'<p>　Aucun résultat dans cet atlas</p>'):''}
-q.onkeydown=e=>{if(e.key==='Enter')results.querySelector('button')?.click();if(e.key==='Escape')results.innerHTML=q.value=''}
+q.oninput=()=>{let t=norm(q.value);results.innerHTML=t?(paths.map((p,j)=>norm(p.n).includes(t)?btn(j):'').join('')+Object.keys(nodes).filter(n=>norm(n).includes(t)).map(n=>'<button class=mr onclick="mol(this.textContent)">'+n+'</button>').join('')||'<p>Aucun résultat dans cet atlas</p>'):''}
+q.onkeydown=e=>{if(e.key==='Enter')results.querySelector('button')?.click();if(e.key==='Escape'){results.innerHTML=q.value='';q.blur()}}
+document.addEventListener('keydown',e=>{if(e.target===q)return;if(e.key==='/'){e.preventDefault();q.focus()}if(e.key==='Escape')card.hidden=true})
 map.onwheel=e=>{e.preventDefault();let r=map.getBoundingClientRect(),a=1/z;zoom(e.deltaY>0?.88:1.14);X+=(e.clientX-r.left-r.width/2)*(a-1/z);Y+=(e.clientY-r.top-r.height/2)*(a-1/z);view()}
-map.onpointerdown=e=>{drag=[e.clientX,e.clientY,X,Y,e.target.closest('[data]')?.getAttribute('data')];if(!e.target.hasAttribute('onclick'))map.setPointerCapture(e.pointerId)}
+map.onpointerdown=e=>{side.classList.remove('show');drag=[e.clientX,e.clientY,X,Y,e.target.closest('[data]')?.getAttribute('data')];if(!e.target.hasAttribute('onclick'))map.setPointerCapture(e.pointerId)}
 map.onpointermove=e=>{if(drag){X=drag[2]+(drag[0]-e.clientX)/z;Y=drag[3]+(drag[1]-e.clientY)/z;view()}}
 map.onpointerup=e=>{if(drag&&drag[4]&&Math.hypot(drag[0]-e.clientX,drag[1]-e.clientY)<6)mol(drag[4]);drag=null}
 map.onpointercancel=()=>drag=null;window.onresize=()=>{base=Math.min(map.clientWidth/1570,map.clientHeight/1150);view()};reset()
