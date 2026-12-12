@@ -17,7 +17,7 @@ col(85,564,80,'Malonyl-CoA|Acétoacétyl-CoA|HMG-CoA|Acétoacétate|β-Hydroxybu
 col(285,724,100,'Mévalonate|Cholestérol|Acides biliaires')
 col(740,452,80,'Sérine|Alanine|Lactate');col(960,452,1,'Glycine')
 ;['Citrate','Isocitrate','α-Cétoglutarate','Succinyl-CoA','Succinate','Fumarate','Malate','Oxaloacétate'].forEach((n,j)=>nodes[n]=[535+145*Math.sin(j*Math.PI/4+.38),825-119*Math.cos(j*Math.PI/4+.38)])
-col(880,802,82,'Glutamate|Glutamine');col(875,570,1,'Ornithine');col(990,628,1,'Citrulline');col(962,710,1,'Argininosuccinate');col(820,710,1,'Arginine');col(800,638,1,'Urée')
+col(880,802,82,'Glutamate|Glutamine');col(875,570,1,'Ornithine');col(990,628,1,'Citrulline');col(962,710,1,'Argininosuccinate');col(820,710,1,'Arginine');col(800,638,1,'Urée');col(1060,560,1,'Carbamoyl-P');col(1060,760,1,'Aspartate')
 col(480,1015,1,'NADH');col(680,1015,1,'Chaîne respiratoire');col(950,1015,1,'ATP')
 let paths=[]
 function add(g,n,id,s,d){paths.push({g,n,id,a:s.split('|'),d,c:colors[g]})}
@@ -36,16 +36,16 @@ add(2,'β-oxydation','00071','Acides gras|Acyl-CoA|Acétyl-CoA','Après activati
 add(2,'Synthèse des triglycérides','00561','DHAP|Glycérol-3-P|Triglycérides','Le glycérol-3-phosphate reçoit des chaînes acyles issues des acyl-CoA.')
 add(2,'Lipolyse','04923','Triglycérides|Acides gras','Les lipases libèrent des acides gras et du glycérol.')
 add(2,'Cétogenèse','00072','Acétyl-CoA|Acétoacétyl-CoA|HMG-CoA|Acétoacétate|β-Hydroxybutyrate','Dans les mitochondries hépatiques, le HMG-CoA est clivé en acétoacétate et acétyl-CoA.')
-add(2,'Synthèse du cholestérol','00100','Acétyl-CoA|Acétoacétyl-CoA|HMG-CoA|Mévalonate|Cholestérol','La HMG-CoA réductase produit le mévalonate dans la voie cytosolique associée au réticulum endoplasmique.')
+add(2,'Synthèse du cholestérol','00900|00100','Acétyl-CoA|Acétoacétyl-CoA|HMG-CoA|Mévalonate|Cholestérol','La HMG-CoA réductase produit le mévalonate dans la voie cytosolique associée au réticulum endoplasmique.')
 add(2,'Acides biliaires','00120','Cholestérol|Acides biliaires','Le foie transforme le cholestérol en acides biliaires primaires.')
-add(3,'Cycle de l’urée','00220','Ornithine|Citrulline|Argininosuccinate|Arginine|Ornithine','Le foie élimine l’azote. L’arginase libère l’urée et régénère l’ornithine.')
+add(3,'Cycle de l’urée','00220','Ornithine|Citrulline|Argininosuccinate|Arginine|Ornithine','Le foie élimine l’azote. Dans la mitochondrie, la CPS1 forme le carbamoyl-phosphate à partir de NH₄⁺ et de HCO₃⁻, qui se condense avec l’ornithine pour donner la citrulline. L’aspartate apporte le second azote et le fumarate libéré rejoint le cycle de Krebs. L’arginase libère l’urée et régénère l’ornithine.')
 add(3,'Transamination de l’alanine','00250','Alanine|Pyruvate','L’ALAT transfère le groupe aminé à l’α-cétoglutarate pour former du glutamate. Réaction réversible.')
 add(3,'Sérine et glycine','00260','3-PG|Sérine|Glycine','La sérine dérive du 3-phosphoglycérate et peut fournir une unité monocarbonée au tétrahydrofolate.')
 add(3,'Synthèse de glutamine','00250','α-Cétoglutarate|Glutamate|Glutamine','La glutamine synthétase incorpore de l’ammonium au glutamate en consommant un ATP.')
 add(4,'Synthèse des purines','00230','Ribose-5-P|PRPP|IMP|AMP','L’IMP constitue le précurseur commun des branches AMP et GMP.')
 </script>
 <script>
-const extra={0:[['Fructose-1,6-BP','DHAP'],['DHAP','GAP']],7:[['Acétyl-CoA','Citrate']],16:[['Arginine','Urée']],20:[['IMP','GMP']]}
+const extra={0:[['Fructose-1,6-BP','DHAP'],['DHAP','GAP']],7:[['Acétyl-CoA','Citrate']],16:[['Arginine','Urée'],['Carbamoyl-P','Citrulline'],['Aspartate','Argininosuccinate']],20:[['IMP','GMP']]}
 for(let [n,v] of Object.entries(nodes))v[0]*=1.36
 let X,Y,z,base,sel=-1,focusNode='',drag
 const related=n=>paths.map((p,j)=>p.a.includes(n)||extra[j]?.flat().includes(n)?j:-1).filter(j=>j>=0)
@@ -71,7 +71,7 @@ lines+='<path d="M'+x+' '+y+route+'" stroke="'+p.c+'" stroke-width="3.5" fill="n
 for(let [n,[x,y]] of Object.entries(nodes)){
 let ids=related(n),c=paths[ids.includes(sel)?sel:ids[0]].c
 let left=['DHAP','Glycérol-3-P','Triglycérides','Acides gras','Acyl-CoA','Malate','Fumarate','Oxaloacétate','Arginine','Ornithine','GMP'].includes(n)
-let above=['Glucose','Glycogène','Glucose-1-P','NADH','ATP','Chaîne respiratoire','Succinate','Acétyl-CoA','Mévalonate','Acétoacétyl-CoA','GAP','3-PG','Pyruvate','Glucose-6-P','Sérine','IMP','HMG-CoA'].includes(n)
+let above=['Glucose','Glycogène','Glucose-1-P','NADH','ATP','Chaîne respiratoire','Succinate','Acétyl-CoA','Mévalonate','Acétoacétyl-CoA','GAP','3-PG','Pyruvate','Glucose-6-P','Sérine','IMP','HMG-CoA','Carbamoyl-P'].includes(n)
 let dx=above?0:left?-15:15,dy=above?-17:5
 if(['GAP','3-PG','Pyruvate','Glucose-6-P','Acétyl-CoA'].includes(n)){dx=14;dy=-13}
 dots+='<g data="'+n+'" opacity="'+(sel<0||ids.includes(sel)?1:.12)+'" transform="translate('+x+' '+y+')">'+(n===focusNode?'<circle r="19" fill="#ffd974"/>':'')+'<circle r="'+(ids.length>1?9:6)+'" fill="white" stroke="'+c+'" stroke-width="3.5"/><text x="'+dx+'" y="'+dy+'" text-anchor="'+(dx<0?'end':dx?'start':'middle')+'" style="'+(ids.length>1?'font-weight:bold;font-size:17px':'')+'">'+n+'</text></g>'
@@ -87,7 +87,7 @@ function zoom(f){z=Math.max(base*.55,Math.min(base*10,z*f));view()}
 function show(t){side.classList.remove('show');results.innerHTML=q.value='';card.hidden=false;card.innerHTML='<button style="float:right" onclick="card.hidden=true">✕</button>'+t}
 function center(a){let xs=a.map(n=>nodes[n][0]),ys=a.map(n=>nodes[n][1]),w=map.clientWidth,h=map.clientHeight,s=innerWidth>850?355:0
 z=Math.min(1.65,(w-s)/(Math.max(...xs)-Math.min(...xs)+290),h*(s?.86:.46)/(Math.max(...ys)-Math.min(...ys)+140));X=(Math.max(...xs)+Math.min(...xs)+s/z)/2;Y=(Math.max(...ys)+Math.min(...ys))/2+(s?0:h*.2/z);draw();view()}
-function pick(j){sel=j;focusNode='';let p=paths[j];show('<small>'+groups[p.g]+'</small><h2>'+p.n+'</h2>'+p.d+'<h4>Parcours simplifié</h4>'+p.a.map(n=>'<button onclick="mol(this.textContent)">'+n+'</button>').join(' → ')+'<a target=_blank href="https://www.kegg.jp/pathway/hsa'+p.id+'">Voir le détail sur KEGG ↗</a><button onclick="reset()">Retour à la carte</button>');center([...p.a,...extra[j]?.flat()||[]])}
+function pick(j){sel=j;focusNode='';let p=paths[j];show('<small>'+groups[p.g]+'</small><h2>'+p.n+'</h2>'+p.d+'<h4>Parcours simplifié</h4>'+p.a.map(n=>'<button onclick="mol(this.textContent)">'+n+'</button>').join(' → ')+p.id.split('|').map(i=>'<a target=_blank href="https://www.kegg.jp/pathway/hsa'+i+'">Voir le détail sur KEGG'+(p.id.includes('|')?' ('+i+')':'')+' ↗</a>').join('')+'<button onclick="reset()">Retour à la carte</button>');center([...p.a,...extra[j]?.flat()||[]])}
 function mol(n){sel=-1;focusNode=n;show('<small>Métabolite ou complexe</small><h2>'+n+'</h2>Voies associées sur cette carte<p>'+related(n).map(btn).join('')+'</p><button onclick="reset()">Vue d’ensemble</button>');center([n])}
 function info(){show('<h2>Explorer Métabole</h2>Atlas humain simplifié de '+paths.length+' voies. Sélectionne une voie pour suivre son trajet ou une molécule pour découvrir ses connexions. Utilise la molette ou les boutons de zoom.<p>Les flèches indiquent un sens de lecture. Les réactions réversibles, compartiments, cofacteurs et intermédiaires ne sont pas tous représentés. Sélectionne la voie inverse pour voir son sens propre.</p><a target=_blank href="https://www.kegg.jp/pathway/hsa01100">Carte humaine KEGG ↗</a><a target=_blank href="https://reactome.org/content/detail/R-HSA-1430728">Métabolisme humain sur Reactome ↗</a>')}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/β/g,'beta').replace(/α/g,'alpha').replace(/phosphate/g,'p').replace(/[^a-z0-9]/g,'')
@@ -97,5 +97,5 @@ map.onwheel=e=>{e.preventDefault();let r=map.getBoundingClientRect(),a=1/z;zoom(
 map.onpointerdown=e=>{drag=[e.clientX,e.clientY,X,Y,e.target.closest('[data]')?.getAttribute('data')];if(!e.target.hasAttribute('onclick'))map.setPointerCapture(e.pointerId)}
 map.onpointermove=e=>{if(drag){X=drag[2]+(drag[0]-e.clientX)/z;Y=drag[3]+(drag[1]-e.clientY)/z;view()}}
 map.onpointerup=e=>{if(drag&&drag[4]&&Math.hypot(drag[0]-e.clientX,drag[1]-e.clientY)<6)mol(drag[4]);drag=null}
-map.onpointercancel=()=>drag=null;window.onresize=reset;reset()
+map.onpointercancel=()=>drag=null;window.onresize=()=>{base=Math.min(map.clientWidth/1570,map.clientHeight/1150);view()};reset()
 </script></html>
